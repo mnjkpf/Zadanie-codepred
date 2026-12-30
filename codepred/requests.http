@@ -1,0 +1,57 @@
+@baseUrl = http://localhost:8080/api/reservations
+
+### Utworzenie rezerwacji -> 201
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "roomName": "Sala A",
+  "reservedBy": "Jan Testowy",
+  "startTime": "2027-01-15T10:00:00",
+  "endTime": "2027-01-15T11:00:00"
+}
+
+### Nakładający się termin w tej samej sali -> 409
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "roomName": "Sala A",
+  "reservedBy": "Anna Testowa",
+  "startTime": "2027-01-15T10:30:00",
+  "endTime": "2027-01-15T11:30:00"
+}
+
+### Koniec przed początkiem -> 400
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "roomName": "Sala A",
+  "reservedBy": "Jan Testowy",
+  "startTime": "2027-01-15T11:00:00",
+  "endTime": "2027-01-15T10:00:00"
+}
+
+### Brakujące pola -> 400 z listą błędów
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "roomName": ""
+}
+
+### Pobranie rezerwacji -> 200
+GET {{baseUrl}}/1
+
+### Nieistniejący identyfikator -> 404
+GET {{baseUrl}}/999999
+
+### Lista wszystkich rezerwacji -> 200
+GET {{baseUrl}}
+
+### Lista rezerwacji wybranej sali -> 200
+GET {{baseUrl}}?roomName=Sala%20A
+
+### Anulowanie rezerwacji -> 200
+PATCH {{baseUrl}}/1/cancel
