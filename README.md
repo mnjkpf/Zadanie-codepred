@@ -148,4 +148,4 @@ Równoczesne żądania. Samo sprawdzenie w Javie nie wystarcza, bo między spraw
 
 ## Wykorzystanie AI
 
-Korzystałem z Claude Code. Na podstawie planu architektury narzędzie wygenerowało kod aplikacji(dto,repository, migrację V1,V2,testy) plik `requests.http` oraz README. Posłużyło też do uruchomienia testów i ręcznego sprawdzenia API.
+Korzystałem z Claude Code. Na podstawie planu architektury narzędzie wygenerowało kod aplikacji(dto,repository, migrację V1,V2,testy,exception) plik `requests.http` oraz README. Posłużyło też do uruchomienia testów i ręcznego sprawdzenia API.
